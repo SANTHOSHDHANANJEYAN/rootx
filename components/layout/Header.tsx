@@ -2,15 +2,20 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingCartIcon, Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline';
 import { useCartStore } from '@/lib/store';
 
 const navigation = [
   { name: 'Home', href: '/' },
-  { name: 'Products', href: '/products' },
+  { name: 'Partner with us', href: '/partner' },
+  { name: 'Applications', href: '/applications' },
+  { name: 'Models', href: '/models' },
+  { name: 'Services', href: '/services' },
+  { name: 'Blogs', href: '/blogs' },
   { name: 'About', href: '/about' },
-  { name: 'Contact', href: '/contact' },
+  { name: 'Contact Us', href: '/contact' },
 ];
 
 export default function Header() {
@@ -23,10 +28,8 @@ export default function Header() {
         <div className="flex justify-between h-16">
           <div className="flex items-center">
             <Link href="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-[#627d6a] rounded-lg flex items-center justify-center">
-                <span className="text-white font-bold text-xl">R</span>
-              </div>
-              <span className="text-2xl font-bold text-gray-900">RootX</span>
+              <Image src="/root x vending logo.png" alt="RootX Logo" width={120} height={120} className="rounded-lg" />
+              
             </Link>
           </div>
 
