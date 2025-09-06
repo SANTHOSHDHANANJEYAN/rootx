@@ -1,18 +1,25 @@
-'use client';
-
 import { useState } from 'react';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { 
-  ShoppingCartIcon, 
+import {
+  ShoppingCartIcon,
   CheckIcon,
   TruckIcon,
   ShieldCheckIcon,
-  CogIcon 
+  CogIcon
 } from '@heroicons/react/24/outline';
 import { getProductById } from '@/lib/products';
 import { useCartStore } from '@/lib/store';
+
+// Generate static params for all products
+export async function generateStaticParams() {
+  const { products } = await import('@/lib/products');
+
+  return products.map((product) => ({
+    id: product.id,
+  }));
+}
 
 interface PageProps {
   params: {
